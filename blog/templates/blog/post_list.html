@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog/css/style.css' %}">
+    <title>Blog de Posts</title>
+</head>
+<body>
+    <h1>Últimas Publicaciones</h1>
+    <div class="posts-container">
+        {% for post in posts %}
+            <article class="post-item">
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+                <p>
+                    <small>
+                        Publicado por: <a href="{% url 'author_posts' post.author.pk %}">{{ post.author.username }}</a>
+                        el {{ post.created_at|date:"F d, Y" }}
+                    </small>
+                </p>
+            </article>
+        {% endfor %}
+    </div>
+</body>
+</html>

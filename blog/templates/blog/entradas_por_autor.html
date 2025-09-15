@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Entradas de {{ autor.nombre }}{% endblock %}
+
+{% block content %}
+
+    <h1>Entradas de: {{ autor.nombre }}</h1>
+    
+    {% for entrada in entradas %}
+        <div class="card">
+            <h2 class="card-title">{{ entrada.titulo }}</h2>
+            <p>{{ entrada.contenido }}</p>
+        </div>
+    {% empty %}
+        <p>Este autor aún no tiene entradas.</p>
+    {% endfor %}
+{% endblock %}

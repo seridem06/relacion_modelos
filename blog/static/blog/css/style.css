@@ -1,0 +1,145 @@
+/* blog/static/blog/css/style.css - VERSIÓN MODERNA Y LLAMATIVA */
+
+/* --- Importación de Fuentes de Google --- */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400&display=swap');
+
+/* --- Variables de Color (Fácil de personalizar) --- */
+:root {
+    --primary-color: #007BFF;
+    --primary-color-dark: #0056b3;
+    --secondary-color: #6c757d;
+    --background-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-color: #212529;
+    --border-color: #dee2e6;
+    --gradient-start: #007BFF;
+    --gradient-end: #0056b3;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Fuente más limpia para el cuerpo */
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .nav-brand {
+    font-family: 'Montserrat', sans-serif; /* Fuente con más impacto para títulos */
+}
+
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- Barra de Navegación Fija y Moderna --- */
+.navbar {
+    background-color: var(--surface-color);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: sticky; /* Se queda fija al hacer scroll */
+    top: 0;
+    z-index: 1000; /* Se asegura de que esté por encima de otros elementos */
+}
+
+.navbar a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.nav-links a:hover {
+    background-color: #e9ecef;
+    color: var(--primary-color-dark);
+}
+
+/* --- Tarjetas (Cards) con más personalidad --- */
+.card {
+    background-color: var(--surface-color);
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--primary-color); /* Borde superior de color */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.card-title {
+    margin-top: 0;
+    color: var(--primary-color-dark);
+}
+
+.card-author {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    border-left: 3px solid var(--border-color);
+    padding-left: 10px;
+}
+
+.card-content {
+    margin-bottom: 25px;
+}
+
+/* === Botones Modernos con Gradiente (¡La estrella del show!) === */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 50px; /* Bordes redondeados */
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05); /* Efecto de saltar */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    filter: brightness(1.1); /* Aumenta el brillo */
+}
+
+.header-with-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* --- Estilos para Formularios (Bono) --- */
+.form-container {
+    background: var(--surface-color);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--secondary-color);
+}

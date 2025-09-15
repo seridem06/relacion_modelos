@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Lista de Entradas{% endblock %}
+
+{% block content %}
+    <h1>Todas las Entradas</h1>
+
+    {% for entrada in entradas %}
+        <div class="card">
+            <h2 class="card-title">{{ entrada.titulo }}</h2>
+            <p class="card-author">Escrito por: <a href="{% url 'entradas_por_autor' entrada.autor.id %}">{{ entrada.autor.nombre }}</a></p>
+            <div class="card-content">
+                <p>{{ entrada.contenido|truncatewords:30 }}</p>
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

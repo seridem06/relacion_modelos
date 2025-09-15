@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}Nuestros Autores{% endblock %}
+
+{% block content %}
+
+    
+    <div class="header-with-button">
+        <h1>Nuestros Autores</h1>
+        <a href="{% url 'crear_autor' %}" class="btn btn-primary">Crear Nuevo Autor</a>
+    </div>
+    
+    {% for autor in autores %}
+        <div class="card">
+            <h2 class="card-title">{{ autor.nombre }}</h2>
+            
+            <div class="card-content">
+                <p>Explora todas las publicaciones y artículos escritos por este autor.</p>
+            </div>
+            
+            <a href="{% url 'entradas_por_autor' autor.id %}" class="btn btn-primary">Ver Publicaciones</a>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>No hay autores registrados. ¡Sé el primero en crear uno usando el botón de arriba!</p>
+        </div>
+    {% endfor %}
+
+{% endblock %}
